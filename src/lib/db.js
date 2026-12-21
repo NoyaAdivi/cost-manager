@@ -117,8 +117,8 @@ function describeCost(cost) {
     return {
         sum: Number(cost.sum),
         currency: cost.currency,
-        // description can be empty
         category: cost.category,
+        // description can be empty
         description: String(cost.description || '')
     };
 }

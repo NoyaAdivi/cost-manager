@@ -50,8 +50,8 @@ export default function CostActions(props) {
             <Tooltip title="Delete">
                 <IconButton
                     size="small"
-                    // ask before deleting
                     aria-label="Delete"
+                    // ask before deleting
                     onClick={() => setOpenDialog('delete')}
                 >
                     <DeleteIcon fontSize="small" />

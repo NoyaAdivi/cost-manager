@@ -39,8 +39,8 @@ export default function PieChartView(props) {
                     sx={{
                         display: 'grid',
                         gap: 3,
-                        // one column on mobile
                         alignItems: 'center',
+                        // one column on mobile
                         gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }
                     }}
                 >
@@ -66,10 +66,10 @@ export default function PieChartView(props) {
                                 key={slice.id}
                                 sx={{
                                     display: 'flex',
-                                    // line between rows
                                     alignItems: 'center',
                                     gap: 1.5,
                                     py: 1.25,
+                                    // line between rows
                                     borderBottom: 1,
                                     borderColor: 'divider'
                                 }}
