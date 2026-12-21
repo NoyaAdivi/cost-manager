@@ -21,7 +21,8 @@ export default function CostForm(props) {
     // check the sum and send to parent
     function submit(event) {
         event.preventDefault();
-        const sum = Number(form.sum);
+        // keep only 2 digits after the point
+        const sum = Math.round(Number(form.sum) * 100) / 100;
         // less than 0.01 is shown as 0.00
         if (!Number.isFinite(sum) || sum < 0.01) {
             setErrorText('The sum must be at least 0.01');
