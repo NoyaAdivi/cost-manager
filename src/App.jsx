@@ -1,6 +1,8 @@
 // main component
 import { useEffect, useMemo, useState } from 'react';
-import { Box, Container, CssBaseline, ThemeProvider } from '@mui/material';
+import {
+    Alert, Box, Container, CssBaseline, Snackbar, ThemeProvider
+} from '@mui/material';
 import { openCostsDB, getRates, loadRates } from './lib/db.js';
 import { getPreferences, savePreferences } from './lib/preferences.js';
 import { createAppTheme } from './theme.js';
@@ -23,6 +25,9 @@ export default function App() {
 
     // all the cost items
     const [costs, setCosts] = useState(() => db.getAllCosts());
+
+    // message after add / edit / delete
+    const [notice, setNotice] = useState({ id: 0, isOpen: false, text: '' });
 
     // exchange rates
     const [rates, setRates] = useState(getRates);
@@ -75,6 +80,17 @@ export default function App() {
         setCosts(db.getAllCosts());
     }
 
+    // refresh and show a message
+    function handleDataChange(text) {
+        refreshCosts();
+        setNotice({ id: notice.id + 1, isOpen: true, text: text });
+    }
+
+    // the text stays while the message fades out
+    function closeNotice() {
+        setNotice({ ...notice, isOpen: false });
+    }
+
     // runs once on load
     useEffect(() => {
         refreshRates();
@@ -91,7 +107,7 @@ export default function App() {
         period: { ...period, currency: preferences.currency },
         onPeriodChange: changePeriod,
         // after add / edit / delete
-        onDataChange: refreshCosts
+        onDataChange: handleDataChange
     };
 
     // same order as the tabs in Header
@@ -118,6 +134,16 @@ export default function App() {
             <Container maxWidth="lg" sx={{ py: 4 }}>
                 <Box key={tab} className="fade-in">{screens[tab]}</Box>
             </Container>
+
+            {/* closes after 2.5 seconds, new id = new timer */}
+            <Snackbar
+                key={notice.id}
+                open={notice.isOpen}
+                autoHideDuration={2500}
+                onClose={closeNotice}
+            >
+                <Alert severity="success" variant="filled">{notice.text}</Alert>
+            </Snackbar>
         </ThemeProvider>
     );
 }

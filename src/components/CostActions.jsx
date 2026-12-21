@@ -24,14 +24,14 @@ export default function CostActions(props) {
     function save(editedCost) {
         db.updateCost(cost.id, editedCost);
         close();
-        props.onDataChange();
+        props.onDataChange('The cost item was updated');
     }
 
     // delete after confirm
     function remove() {
         db.deleteCost(cost.id);
         close();
-        props.onDataChange();
+        props.onDataChange('The cost item was deleted');
     }
 
     // icons and dialogs

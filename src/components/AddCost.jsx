@@ -1,6 +1,6 @@
 // add cost screen
 import { useState } from 'react';
-import { Alert, Box, Snackbar, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 // our files
 import { CATEGORY_NAMES, filterByMonth, formatSum } from '../constants.js';
 import CostActions from './CostActions.jsx';
@@ -17,7 +17,6 @@ export default function AddCost(props) {
     // keep the last currency for the next item
     const [currency, setCurrency] = useState(period.currency);
     const [addedCount, setAddedCount] = useState(0);
-    const [isSaved, setIsSaved] = useState(false);
 
     // no year/month = current month
     const report = db.getReport(period.currency, undefined, undefined, props.rates);
@@ -30,9 +29,8 @@ export default function AddCost(props) {
         db.addCost(cost);
         setCurrency(cost.currency);
         setAddedCount(addedCount + 1);
-        setIsSaved(true);
-        // refresh
-        props.onDataChange();
+        // refresh and show a message
+        props.onDataChange('The cost item was added');
     }
 
     // form + this month
@@ -100,11 +98,6 @@ export default function AddCost(props) {
                     </Box>
                 ))}
             </Screen>
-
-            {/* closes after 2.5 seconds */}
-            <Snackbar open={isSaved} autoHideDuration={2500} onClose={() => setIsSaved(false)}>
-                <Alert severity="success" variant="filled">The cost item was saved</Alert>
-            </Snackbar>
         </Box>
     );
 }
