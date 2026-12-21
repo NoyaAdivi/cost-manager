@@ -1,0 +1,27 @@
+// small cards for totals
+import { Box, Typography } from '@mui/material';
+
+export default function StatCards(props) {
+    return (
+        <Box
+            sx={{
+                display: 'grid',
+                gap: 2,
+                mb: 3,
+                // equal width
+                gridTemplateColumns: { xs: '1fr', sm: props.columns || 'repeat(3, 1fr)' }
+            }}
+        >
+            {/* stat = { label, text } */}
+            {props.stats.map((stat) => (
+                <Box
+                    key={stat.label}
+                    sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default' }}
+                >
+                    <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
+                    <Typography variant="h6" sx={{ fontWeight: 700 }}>{stat.text}</Typography>
+                </Box>
+            ))}
+        </Box>
+    );
+}

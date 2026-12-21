@@ -1,0 +1,257 @@
+/*
+ * db.js - vanilla version, adds db to the global object
+ * keeps the cost items in localStorage
+ */
+(function () {
+    'use strict';
+
+    // supported currencies
+    const CURRENCIES = ['USD', 'ILS', 'GBP', 'EURO'];
+
+    // default rates until we get them from the server
+    const DEFAULT_RATES = { USD: 1, GBP: 0.6, EURO: 0.7, ILS: 3.4 };
+
+    // our rates file on the server
+    const DEFAULT_RATES_URL = './rates.json';
+
+    // localStorage keys
+    const RATES_KEY = 'costManager.rates';
+    const RATES_URL_KEY = 'costManager.ratesUrl';
+
+    // read JSON from localStorage
+    function readJson(key, fallback) {
+        try {
+            const text = localStorage.getItem(key);
+            // null = key doesn't exist
+            return text === null ? fallback : JSON.parse(text);
+        } catch {
+            return fallback;
+        }
+    }
+
+    // write JSON to localStorage
+    function writeJson(key, content) {
+        localStorage.setItem(key, JSON.stringify(content));
+    }
+
+    // round to 2 digits
+    function roundSum(sum) {
+        return Math.round(sum * 100) / 100;
+    }
+
+    // check that we got a valid rates object
+    function isValidRates(rates) {
+        if (!rates || typeof rates !== 'object') {
+            return false;
+        }
+        // all 4 currencies must be there
+        return CURRENCIES.every(
+            (currency) => typeof rates[currency] === 'number' && rates[currency] > 0
+        );
+    }
+
+    // last saved rates or the default
+    function getRates() {
+        const rates = readJson(RATES_KEY, null);
+        return isValidRates(rates) ? rates : DEFAULT_RATES;
+    }
+
+    // save rates
+    function setRates(rates) {
+        if (!isValidRates(rates)) {
+            throw new Error('Invalid exchange rates object');
+        }
+        writeJson(RATES_KEY, rates);
+    }
+
+    // url from the settings screen
+    function getRatesUrl() {
+        return readJson(RATES_URL_KEY, '') || DEFAULT_RATES_URL;
+    }
+
+    // empty url = use default
+    function setRatesUrl(url) {
+        writeJson(RATES_URL_KEY, (url || '').trim());
+    }
+
+    // get the rates with fetch and save them
+    async function loadRates(url) {
+        const response = await fetch(url || getRatesUrl(), { cache: 'no-store' });
+        // fetch doesn't throw on 404
+        if (!response.ok) {
+            throw new Error(`Could not load rates (HTTP ${response.status})`);
+        }
+        const rates = await response.json();
+        // setRates throws if the format is wrong
+        setRates(rates);
+        return rates;
+    }
+
+    // convert through USD
+    function convert(sum, fromCurrency, toCurrency, rates) {
+        const table = rates || getRates();
+        const sumInUsd = sum / table[fromCurrency];
+        return sumInUsd * table[toCurrency];
+    }
+
+    // check the item before saving
+    function validateCost(cost) {
+        if (!cost || typeof cost !== 'object') {
+            throw new Error('A cost item must be an object');
+        }
+        // sum can be a string
+        const sum = Number(cost.sum);
+        if (!Number.isFinite(sum) || sum <= 0) {
+            throw new Error('The sum must be a positive number');
+        }
+        // USD, ILS, GBP or EURO only
+        if (!CURRENCIES.includes(cost.currency)) {
+            throw new Error(`Unsupported currency: ${cost.currency}`);
+        }
+        // category is required
+        if (!cost.category || typeof cost.category !== 'string') {
+            throw new Error('A category is required');
+        }
+    }
+
+    // only the 4 properties from the spec
+    function describeCost(cost) {
+        return {
+            sum: Number(cost.sum),
+            currency: cost.currency,
+            // description can be empty
+            category: cost.category,
+            description: String(cost.description || '')
+        };
+    }
+
+    // getMonth starts from 0
+    function describeDate(date) {
+        return {
+            year: date.getFullYear(),
+            month: date.getMonth() + 1,
+            day: date.getDate()
+        };
+    }
+
+    /*
+     * One costs database.
+     * It is a class so the methods are on the prototype.
+     */
+    class CostsDB {
+        constructor(databaseName, databaseVersion) {
+            this.name = databaseName;
+            this.version = databaseVersion;
+            // key by name and version
+            this.storageKey = `costsdb.${databaseName}.v${databaseVersion}`;
+        }
+
+        // all items
+        getAllCosts() {
+            const costs = readJson(this.storageKey, []);
+            if (!Array.isArray(costs)) {
+                return [];
+            }
+            // old items had no id
+            return costs.map((cost, index) => ({ id: index + 1, ...cost }));
+        }
+
+        // items of one month
+        getMonthCosts(year, month) {
+            return this.getAllCosts().filter(
+                (cost) => cost.date.year === year && cost.date.month === month
+            );
+        }
+
+        // add item with today's date
+        addCost(cost) {
+            validateCost(cost);
+            const newCost = describeCost(cost);
+            const costs = this.getAllCosts();
+            // next id
+            const id = Math.max(0, ...costs.map((saved) => saved.id)) + 1;
+            const savedCost = { id: id, ...newCost, date: describeDate(new Date()) };
+            writeJson(this.storageKey, [...costs, savedCost]);
+            return newCost;
+        }
+
+        // update item, id and date don't change
+        updateCost(id, cost) {
+            validateCost(cost);
+            const costs = this.getAllCosts().map(
+                (saved) => (saved.id === id ? { ...saved, ...describeCost(cost) } : saved)
+            );
+            writeJson(this.storageKey, costs);
+        }
+
+        // delete item
+        deleteCost(id) {
+            const costs = this.getAllCosts().filter((saved) => saved.id !== id);
+            writeJson(this.storageKey, costs);
+        }
+
+        // monthly report, default is the current month
+        getReport(currency = 'USD', year = undefined, month = undefined, rates = getRates()) {
+            const today = describeDate(new Date());
+            const reportYear = Number(year) || today.year;
+            const reportMonth = Number(month) || today.month;
+            const monthCosts = this.getMonthCosts(reportYear, reportMonth);
+            // convert each item and sum
+            const total = monthCosts.reduce(
+                (sum, cost) => sum + convert(cost.sum, cost.currency, currency, rates),
+                0
+            );
+            // items stay in their original currency
+            return {
+                year: reportYear,
+                month: reportMonth,
+                costs: monthCosts.map(
+                    (cost) => ({ ...describeCost(cost), date: { day: cost.date.day } })
+                ),
+                // round only at the end
+                total: { currency: currency, sum: roundSum(total) }
+            };
+        }
+
+        // for the pie chart
+        getCategoryTotals(currency, year, month, rates) {
+            const totals = {};
+            this.getMonthCosts(year, month).forEach((cost) => {
+                const sum = convert(cost.sum, cost.currency, currency, rates);
+                // first item of this category
+                totals[cost.category] = (totals[cost.category] || 0) + sum;
+            });
+            return totals;
+        }
+
+        // for the bar chart
+        getYearTotals(currency, year, rates) {
+            const totals = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+            this.getAllCosts()
+                .filter((cost) => cost.date.year === year)
+                // index 0 = January
+                .forEach((cost) => {
+                    const sum = convert(cost.sum, cost.currency, currency, rates);
+                    totals[cost.date.month - 1] += sum;
+                });
+            return totals.map(roundSum);
+        }
+    }
+
+    // open the db
+    function openCostsDB(databaseName, databaseVersion) {
+        return new CostsDB(databaseName, databaseVersion);
+    }
+
+    // add db to window
+    window.db = {
+        openCostsDB: openCostsDB,
+        loadRates: loadRates,
+        getRates: getRates,
+        setRates: setRates,
+        // rates helpers
+        getRatesUrl: getRatesUrl,
+        setRatesUrl: setRatesUrl,
+        convert: convert
+    };
+}());

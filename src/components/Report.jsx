@@ -1,0 +1,99 @@
+// monthly report
+import {
+    Box, Table, TableBody, TableCell, TableHead, TableRow, Typography
+} from '@mui/material';
+// our files
+import { convert } from '../lib/db.js';
+import { CATEGORY_NAMES, formatSum } from '../constants.js';
+import CostActions from './CostActions.jsx';
+import PeriodPicker from './PeriodPicker.jsx';
+import Screen from './Screen.jsx';
+import StatCards from './StatCards.jsx';
+
+export default function Report(props) {
+    const { db, rates, period } = props;
+
+    // report with total in the chosen currency
+    const report = db.getReport(period.currency, period.year, period.month, rates);
+
+    // getReport has no ids, we need them for edit / delete
+    const costs = db.getMonthCosts(report.year, report.month);
+
+    // sum of one item in the report currency
+    function convertCost(cost) {
+        return convert(cost.sum, cost.currency, period.currency, rates);
+    }
+
+    return (
+        <Screen title="Monthly report">
+            <PeriodPicker period={period} onChange={props.onPeriodChange} />
+            {/* totals */}
+            <StatCards
+                columns="repeat(2, 1fr)"
+                stats={[
+                    // rounded in getReport
+                    {
+                        label: 'Total',
+                        text: formatSum(report.total.sum, report.total.currency)
+                    },
+                    { label: 'Items', text: report.costs.length }
+                ]}
+            />
+
+            {/* message if there are no costs */}
+            {report.costs.length === 0 ? (
+                <Typography color="text.secondary" sx={{ py: 4, textAlign: 'center' }}>
+                    No costs in this period
+                </Typography>
+            ) : (
+                <Box sx={{ overflowX: 'auto' }}>
+                    <Table>
+                        {/* table header */}
+                        <TableHead>
+                            <TableRow>
+                                <TableCell>Day</TableCell>
+                                <TableCell>Category</TableCell>
+                                <TableCell>Description</TableCell>
+                                {/* original and converted sum */}
+                                <TableCell align="right">Original sum</TableCell>
+                                <TableCell align="right">
+                                    In {period.currency}
+                                </TableCell>
+                                {/* edit / delete */}
+                                <TableCell align="right">Actions</TableCell>
+                            </TableRow>
+                        </TableHead>
+                        {/* rows */}
+                        <TableBody>
+                            {costs.map((cost) => (
+                                <TableRow key={cost.id} hover>
+                                    <TableCell>{cost.date.day}</TableCell>
+                                    {/* show the raw value if it's not in our list */}
+                                    <TableCell>
+                                        {CATEGORY_NAMES[cost.category] || cost.category}
+                                    </TableCell>
+                                    <TableCell>{cost.description}</TableCell>
+                                    {/* original currency */}
+                                    <TableCell align="right">
+                                        {formatSum(cost.sum, cost.currency)}
+                                    </TableCell>
+                                    <TableCell align="right">
+                                        {formatSum(convertCost(cost), period.currency)}
+                                    </TableCell>
+                                    {/* edit / delete buttons */}
+                                    <TableCell align="right">
+                                        <CostActions
+                                            db={db}
+                                            cost={cost}
+                                            onDataChange={props.onDataChange}
+                                        />
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </Box>
+            )}
+        </Screen>
+    );
+}

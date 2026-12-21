@@ -1,0 +1,96 @@
+// edit and delete buttons for one item
+import { useState } from 'react';
+import {
+    Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Tooltip
+} from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
+// our files
+import CostForm from './CostForm.jsx';
+import { formatSum } from '../constants.js';
+
+export default function CostActions(props) {
+    const { db, cost } = props;
+
+    // 'edit', 'delete' or '' when closed
+    const [openDialog, setOpenDialog] = useState('');
+
+    // close without saving
+    function close() {
+        setOpenDialog('');
+    }
+
+    // save edit
+    function save(editedCost) {
+        db.updateCost(cost.id, editedCost);
+        close();
+        props.onDataChange();
+    }
+
+    // delete after confirm
+    function remove() {
+        db.deleteCost(cost.id);
+        close();
+        props.onDataChange();
+    }
+
+    // icons and dialogs
+    return (
+        <Box sx={{ whiteSpace: 'nowrap' }}>
+            <Tooltip title="Edit">
+                <IconButton
+                    size="small"
+                    aria-label="Edit"
+                    onClick={() => setOpenDialog('edit')}
+                >
+                    <EditIcon fontSize="small" />
+                </IconButton>
+            </Tooltip>
+            {/* delete */}
+            <Tooltip title="Delete">
+                <IconButton
+                    size="small"
+                    // ask before deleting
+                    aria-label="Delete"
+                    onClick={() => setOpenDialog('delete')}
+                >
+                    <DeleteIcon fontSize="small" />
+                </IconButton>
+            </Tooltip>
+
+            {/* edit dialog */}
+            <Dialog open={openDialog === 'edit'} onClose={close} fullWidth maxWidth="sm">
+                <DialogTitle>Edit cost item</DialogTitle>
+                <DialogContent>
+                    <Box sx={{ pt: 1 }}>
+                        <CostForm
+                            // date stays the same
+                            initialCost={cost}
+                            submitText="Save changes"
+                            onSave={save}
+                        />
+                    </Box>
+                </DialogContent>
+                {/* cancel */}
+                <DialogActions>
+                    <Button onClick={close}>Cancel</Button>
+                </DialogActions>
+            </Dialog>
+
+            {/* delete dialog, there is no undo */}
+            <Dialog open={openDialog === 'delete'} onClose={close}>
+                <DialogTitle>Delete this cost item?</DialogTitle>
+                <DialogContent>
+                    {cost.description} {formatSum(cost.sum, cost.currency)}
+                </DialogContent>
+                {/* confirm */}
+                <DialogActions>
+                    <Button onClick={close}>Cancel</Button>
+                    <Button color="error" variant="contained" onClick={remove}>
+                        Delete
+                    </Button>
+                </DialogActions>
+            </Dialog>
+        </Box>
+    );
+}
