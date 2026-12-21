@@ -48,4 +48,4 @@ Built with React, MUI and Vite.
 
 ## Made by
 
-Noya Adivi ([@NoyaAdivi](https://github.com/NoyaAdivi)) and Amir Mahtin
+Noya Adivi ([@NoyaAdivi](https://github.com/NoyaAdivi)) and Amir Macktin ([@AmirMacktin](https://github.com/AmirMacktin))
