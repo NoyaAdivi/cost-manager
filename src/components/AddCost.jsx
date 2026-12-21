@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Alert, Box, Snackbar, Typography } from '@mui/material';
 // our files
-import { CATEGORY_NAMES, formatSum } from '../constants.js';
+import { CATEGORY_NAMES, filterByMonth, formatSum } from '../constants.js';
 import CostActions from './CostActions.jsx';
 import CostForm from './CostForm.jsx';
 import Screen from './Screen.jsx';
@@ -21,7 +21,7 @@ export default function AddCost(props) {
 
     // no year/month = current month
     const report = db.getReport(period.currency, undefined, undefined, props.rates);
-    const latest = db.getMonthCosts(report.year, report.month)
+    const latest = filterByMonth(props.costs, report.year, report.month)
         .slice(-LATEST_COUNT)
         .reverse();
 

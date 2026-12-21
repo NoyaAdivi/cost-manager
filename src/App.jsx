@@ -21,8 +21,8 @@ export default function App() {
     const [preferences, setPreferences] = useState(getPreferences);
     const theme = useMemo(() => createAppTheme(preferences.mode), [preferences.mode]);
 
-    // changing this re-renders the screens after an update
-    const [, setVersion] = useState(0);
+    // all the cost items
+    const [costs, setCosts] = useState(() => db.getAllCosts());
 
     // exchange rates
     const [rates, setRates] = useState(getRates);
@@ -72,11 +72,12 @@ export default function App() {
     // props for all screens
     const shared = {
         db: db,
+        costs: costs,
         rates: rates,
         period: { ...period, currency: preferences.currency },
         onPeriodChange: changePeriod,
         // after add / edit / delete
-        onDataChange: () => setVersion((version) => version + 1)
+        onDataChange: () => setCosts(db.getAllCosts())
     };
 
     // same order as the tabs in Header

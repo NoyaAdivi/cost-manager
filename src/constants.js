@@ -27,6 +27,13 @@ export function yearOptions() {
     return [0, 1, 2, 3, 4].map((yearsBack) => current - yearsBack);
 }
 
+// items of one month
+export function filterByMonth(costs, year, month) {
+    return costs.filter(
+        (cost) => cost.date.year === year && cost.date.month === month
+    );
+}
+
 // 1234.5 -> 1,234.50 USD
 export function formatSum(sum, currency) {
     const text = sum.toLocaleString('en-US', {

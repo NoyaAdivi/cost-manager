@@ -4,7 +4,7 @@ import {
 } from '@mui/material';
 // our files
 import { convert } from '../lib/db.js';
-import { CATEGORY_NAMES, formatSum } from '../constants.js';
+import { CATEGORY_NAMES, filterByMonth, formatSum } from '../constants.js';
 import CostActions from './CostActions.jsx';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
@@ -18,7 +18,7 @@ export default function Report(props) {
     const report = db.getReport(period.currency, period.year, period.month, rates);
 
     // getReport has no ids, we need them for edit / delete
-    const costs = db.getMonthCosts(report.year, report.month);
+    const costs = filterByMonth(props.costs, report.year, report.month);
 
     // sum of one item in the report currency
     function convertCost(cost) {
