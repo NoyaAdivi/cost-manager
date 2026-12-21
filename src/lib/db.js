@@ -112,6 +112,16 @@ function validateCost(cost) {
     }
 }
 
+// check an item we read from localStorage
+function isValidCost(cost) {
+    try {
+        validateCost(cost);
+        return Boolean(cost.date);
+    } catch {
+        return false;
+    }
+}
+
 // check the currency and month of a report
 function validateReport(currency, month) {
     if (!CURRENCIES.includes(currency)) {
@@ -163,8 +173,8 @@ class CostsDB {
         }
         // skip broken items, old items had no id
         return costs
-            .filter((cost) => cost && cost.date && cost.sum)
-            .map((cost, index) => ({ id: index + 1, ...cost }));
+            .filter(isValidCost)
+            .map((cost, index) => ({ id: index + 1, ...cost, ...describeCost(cost) }));
     }
 
     // items of one month
@@ -227,7 +237,8 @@ class CostsDB {
 
     // for the pie chart
     getCategoryTotals(currency, year, month, rates) {
-        const totals = {};
+        // empty object without built-in keys
+        const totals = Object.create(null);
         this.getMonthCosts(year, month).forEach((cost) => {
             const sum = convert(cost.sum, cost.currency, currency, rates);
             // first item of this category

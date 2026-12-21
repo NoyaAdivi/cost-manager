@@ -5,6 +5,9 @@ import { CURRENCIES } from '../lib/db.js';
 import { CATEGORIES, CATEGORY_NAMES } from '../constants.js';
 import SelectField from './SelectField.jsx';
 
+// 1 billion
+const MAX_SUM = 1000000000;
+
 export default function CostForm(props) {
     // empty for add, filled for edit
     const [form, setForm] = useState(props.initialCost);
@@ -22,6 +25,11 @@ export default function CostForm(props) {
         // less than 0.01 is shown as 0.00
         if (!Number.isFinite(sum) || sum < 0.01) {
             setErrorText('The sum must be at least 0.01');
+            return;
+        }
+        // probably a typo
+        if (sum > MAX_SUM) {
+            setErrorText('The sum is too big');
             return;
         }
         // parent does the actual save

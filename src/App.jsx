@@ -64,9 +64,17 @@ export default function App() {
         }
     }
 
+    // read the items again after a change
+    function refreshCosts() {
+        setCosts(db.getAllCosts());
+    }
+
     // runs once on load
     useEffect(() => {
         refreshRates();
+        // another tab changed the items
+        window.addEventListener('storage', refreshCosts);
+        return () => window.removeEventListener('storage', refreshCosts);
     }, []);
 
     // props for all screens
@@ -77,7 +85,7 @@ export default function App() {
         period: { ...period, currency: preferences.currency },
         onPeriodChange: changePeriod,
         // after add / edit / delete
-        onDataChange: () => setCosts(db.getAllCosts())
+        onDataChange: refreshCosts
     };
 
     // same order as the tabs in Header

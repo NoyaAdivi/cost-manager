@@ -20,7 +20,10 @@ export default function StatCards(props) {
                     sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default' }}
                 >
                     <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
-                    <Typography variant="h6" sx={{ fontWeight: 700 }}>{stat.text}</Typography>
+                    {/* big sums go down a line */}
+                    <Typography variant="h6" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
+                        {stat.text}
+                    </Typography>
                 </Box>
             ))}
         </Box>
