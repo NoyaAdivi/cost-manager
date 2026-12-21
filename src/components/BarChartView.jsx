@@ -1,6 +1,8 @@
 // bar chart, total per month
+import { Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { BarChart } from '@mui/x-charts/BarChart';
+// our files
 import { MONTHS, formatSum } from '../constants.js';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
@@ -42,23 +44,30 @@ export default function BarChartView(props) {
                 ]}
             />
 
-            {/* the chart */}
-            <BarChart
-                height={340}
-                borderRadius={4}
-                margin={{ left: 80 }}
-                // no need for a legend
-                slotProps={{ legend: { hidden: true } }}
-                xAxis={[{ scaleType: 'band', data: SHORT_MONTHS }]}
-                series={[{
-                    data: totals,
-                    label: `Total (${period.currency})`,
-                    // lighter bars in dark mode
-                    color: theme.palette.mode === 'dark' ? '#7f9fb5' : '#4f7896',
-                    // tooltip
-                    valueFormatter: (sum) => formatSum(sum, period.currency)
-                }]}
-            />
+            {/* message if there are no costs */}
+            {yearTotal === 0 ? (
+                <Typography color="text.secondary" sx={{ py: 4, textAlign: 'center' }}>
+                    No costs in this period
+                </Typography>
+            ) : (
+                // the chart
+                <BarChart
+                    height={340}
+                    borderRadius={4}
+                    margin={{ left: 80 }}
+                    // no need for a legend
+                    slotProps={{ legend: { hidden: true } }}
+                    xAxis={[{ scaleType: 'band', data: SHORT_MONTHS }]}
+                    series={[{
+                        data: totals,
+                        label: `Total (${period.currency})`,
+                        // lighter bars in dark mode
+                        color: theme.palette.mode === 'dark' ? '#7f9fb5' : '#4f7896',
+                        // tooltip
+                        valueFormatter: (sum) => formatSum(sum, period.currency)
+                    }]}
+                />
+            )}
         </Screen>
     );
 }
