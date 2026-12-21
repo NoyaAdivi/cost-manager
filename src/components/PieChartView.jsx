@@ -86,6 +86,7 @@ export default function PieChartView(props) {
                                 <Typography color="text.secondary">
                                     {`${Math.round(slice.value / monthTotal * 100)}%`}
                                 </Typography>
+                                {/* already converted */}
                                 <Typography sx={{ fontWeight: 500 }}>
                                     {formatSum(slice.value, period.currency)}
                                 </Typography>

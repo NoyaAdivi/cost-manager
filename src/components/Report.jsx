@@ -85,6 +85,7 @@ export default function Report(props) {
                                         <CostActions
                                             db={db}
                                             cost={cost}
+                                            // refresh the table
                                             onDataChange={props.onDataChange}
                                         />
                                     </TableCell>

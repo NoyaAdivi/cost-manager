@@ -193,8 +193,15 @@
         // monthly report, default is the current month
         getReport(currency = 'USD', year = undefined, month = undefined, rates = getRates()) {
             const today = describeDate(new Date());
-            const reportYear = Number(year) || today.year;
-            const reportMonth = Number(month) || today.month;
+            const reportYear = Number(year ?? today.year);
+            const reportMonth = Number(month ?? today.month);
+            // wrong currency or month
+            if (!CURRENCIES.includes(currency)) {
+                throw new Error(`Unsupported currency: ${currency}`);
+            }
+            if (!(reportMonth >= 1 && reportMonth <= 12)) {
+                throw new Error('The month must be between 1 and 12');
+            }
             const monthCosts = this.getMonthCosts(reportYear, reportMonth);
             // convert each item and sum
             const total = monthCosts.reduce(
