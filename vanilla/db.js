@@ -46,7 +46,7 @@
         }
         // all 4 currencies must be there
         return CURRENCIES.every(
-            (currency) => typeof rates[currency] === 'number' && rates[currency] > 0
+            (currency) => Number.isFinite(rates[currency]) && rates[currency] > 0
         );
     }
 
@@ -99,9 +99,10 @@
         if (!cost || typeof cost !== 'object') {
             throw new Error('A cost item must be an object');
         }
-        // sum can be a string
+        // sum can be a string, but not true / false
+        const isSumType = ['number', 'string'].includes(typeof cost.sum);
         const sum = Number(cost.sum);
-        if (!Number.isFinite(sum) || sum <= 0) {
+        if (!isSumType || !Number.isFinite(sum) || sum <= 0) {
             throw new Error('The sum must be a positive number');
         }
         // USD, ILS, GBP or EURO only
@@ -124,13 +125,16 @@
         }
     }
 
-    // check the currency and month of a report
-    function validateReport(currency, month) {
+    // check the currency, year and month of a report
+    function validateReport(currency, year, month) {
         if (!CURRENCIES.includes(currency)) {
             throw new Error(`Unsupported currency: ${currency}`);
         }
+        if (!Number.isInteger(year)) {
+            throw new Error('The year must be a whole number');
+        }
         // months are 1-12
-        if (!(month >= 1 && month <= 12)) {
+        if (!Number.isInteger(month) || month < 1 || month > 12) {
             throw new Error('The month must be between 1 and 12');
         }
     }
@@ -201,10 +205,15 @@
         // update item, id and date don't change
         updateCost(id, cost) {
             validateCost(cost);
-            const costs = this.getAllCosts().map(
+            const costs = this.getAllCosts();
+            if (!costs.some((saved) => saved.id === id)) {
+                throw new Error('The cost item was not found');
+            }
+            // replace only this item
+            const updatedCosts = costs.map(
                 (saved) => (saved.id === id ? { ...saved, ...describeCost(cost) } : saved)
             );
-            writeJson(this.storageKey, costs);
+            writeJson(this.storageKey, updatedCosts);
         }
 
         // delete item
@@ -218,7 +227,7 @@
             const today = describeDate(new Date());
             const reportYear = Number(year ?? today.year);
             const reportMonth = Number(month ?? today.month);
-            validateReport(currency, reportMonth);
+            validateReport(currency, reportYear, reportMonth);
             const monthCosts = this.getMonthCosts(reportYear, reportMonth);
             // convert each item and sum
             const total = monthCosts.reduce(

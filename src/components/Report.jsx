@@ -10,14 +10,17 @@ import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
 import StatCards from './StatCards.jsx';
 
+// these columns are hidden on a phone, so the buttons fit
+const DESKTOP_ONLY = { display: { xs: 'none', sm: 'table-cell' } };
+
 // one row for each cost of the month
 export default function Report(props) {
     const { db, rates, period } = props;
 
-    // report with total in the chosen currency
+    // we need only the total from here
     const report = db.getReport(period.currency, period.year, period.month, rates);
 
-    // getReport has no ids, we need them for edit / delete
+    // the items come from the state, with ids for edit / delete
     const costs = filterByMonth(props.costs, report.year, report.month);
 
     // sum of one item in the report currency
@@ -37,26 +40,27 @@ export default function Report(props) {
                         label: 'Total',
                         text: formatSum(report.total.sum, report.total.currency)
                     },
-                    { label: 'Items', text: report.costs.length }
+                    { label: 'Items', text: costs.length }
                 ]}
             />
 
             {/* message if there are no costs */}
-            {report.costs.length === 0 ? (
+            {costs.length === 0 ? (
                 <Typography color="text.secondary" sx={{ py: 4, textAlign: 'center' }}>
                     No costs in this period
                 </Typography>
             ) : (
                 <Box sx={{ overflowX: 'auto' }}>
-                    <Table>
+                    {/* less space between the columns on a phone */}
+                    <Table sx={{ '& .MuiTableCell-root': { px: { xs: 0.75, sm: 2 } } }}>
                         {/* table header */}
                         <TableHead>
                             <TableRow>
                                 <TableCell>Day</TableCell>
-                                <TableCell>Category</TableCell>
+                                <TableCell sx={DESKTOP_ONLY}>Category</TableCell>
                                 <TableCell>Description</TableCell>
                                 {/* original and converted sum */}
-                                <TableCell align="right">Original sum</TableCell>
+                                <TableCell align="right" sx={DESKTOP_ONLY}>Original sum</TableCell>
                                 <TableCell align="right">
                                     In {period.currency}
                                 </TableCell>
@@ -70,7 +74,7 @@ export default function Report(props) {
                                 <TableRow key={cost.id} hover>
                                     <TableCell>{cost.date.day}</TableCell>
                                     {/* show the raw value if it's not in our list */}
-                                    <TableCell>
+                                    <TableCell sx={DESKTOP_ONLY}>
                                         {CATEGORY_NAMES[cost.category] || cost.category}
                                     </TableCell>
                                     {/* long words go down a line */}
@@ -78,7 +82,7 @@ export default function Report(props) {
                                         {cost.description}
                                     </TableCell>
                                     {/* original currency */}
-                                    <TableCell align="right">
+                                    <TableCell align="right" sx={DESKTOP_ONLY}>
                                         {formatSum(cost.sum, cost.currency)}
                                     </TableCell>
                                     <TableCell align="right">

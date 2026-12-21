@@ -29,23 +29,28 @@ export default function Settings(props) {
     // save only if the url really works
     async function save() {
         try {
-            await loadRates(url.trim() || DEFAULT_RATES_URL);
+            const loadedRates = await loadRates(url.trim() || DEFAULT_RATES_URL);
             setRatesUrl(url);
+            // show the new rates in all the screens
+            props.onRatesChange(loadedRates);
             setMessage({ severity: 'success', text: 'The new rates were saved' });
-            // reload rates in App
-            props.onSaved();
         } catch {
             setMessage({ severity: 'error', text: 'Could not load valid rates from this URL' });
         }
     }
 
     // back to our rates.json
-    function reset() {
-        setUrl('');
-        setRatesUrl('');
-        setMessage({ severity: 'info', text: 'Back to the default rates' });
-        // reload rates in App
-        props.onSaved();
+    async function reset() {
+        try {
+            const loadedRates = await loadRates(DEFAULT_RATES_URL);
+            setUrl('');
+            setRatesUrl('');
+            // same as in save
+            props.onRatesChange(loadedRates);
+            setMessage({ severity: 'info', text: 'Back to the default rates' });
+        } catch {
+            setMessage({ severity: 'error', text: 'Could not load the default rates' });
+        }
     }
 
     return (

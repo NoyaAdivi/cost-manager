@@ -64,6 +64,12 @@ export default function App() {
         }
     }
 
+    // rates that were loaded in the settings screen
+    function updateRates(loadedRates) {
+        setRates(loadedRates);
+        setRatesStatus('live');
+    }
+
     // read the items again after a change
     function refreshCosts() {
         setCosts(db.getAllCosts());
@@ -95,7 +101,7 @@ export default function App() {
         <PieChartView {...shared} />,
         <BarChartView {...shared} />,
         // settings also shows if the rates were loaded
-        <Settings {...shared} ratesStatus={ratesStatus} onSaved={refreshRates} />
+        <Settings {...shared} ratesStatus={ratesStatus} onRatesChange={updateRates} />
     ];
 
     return (
