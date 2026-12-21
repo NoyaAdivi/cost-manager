@@ -23,7 +23,7 @@ export default function PeriodPicker(props) {
             <SelectField
                 label="Year"
                 value={period.year}
-                // last 5 years
+                // last 10 years
                 options={plainOptions(yearOptions())}
                 onChange={change('year')}
             />

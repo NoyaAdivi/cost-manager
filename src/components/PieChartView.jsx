@@ -95,6 +95,7 @@ export default function PieChartView(props) {
                             </Box>
                         ))}
                     </Box>
+                    {/* end of chart + list */}
                 </Box>
             )}
         </Screen>

@@ -21,10 +21,10 @@ export const MONTHS = [
     'July', 'August', 'September', 'October', 'November', 'December'
 ];
 
-// this year and 4 years back
+// this year and 9 years back
 export function yearOptions() {
     const current = new Date().getFullYear();
-    return [0, 1, 2, 3, 4].map((yearsBack) => current - yearsBack);
+    return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((yearsBack) => current - yearsBack);
 }
 
 // items of one month

@@ -79,7 +79,10 @@ export default function Report(props) {
                                     </TableCell>
                                     {/* long words go down a line */}
                                     <TableCell sx={{ overflowWrap: 'anywhere' }}>
-                                        {cost.description}
+                                        {/* no description, show the category */}
+                                        {cost.description ||
+                                            CATEGORY_NAMES[cost.category] ||
+                                            cost.category}
                                     </TableCell>
                                     {/* original currency */}
                                     <TableCell align="right" sx={DESKTOP_ONLY}>
@@ -101,6 +104,7 @@ export default function Report(props) {
                             ))}
                         </TableBody>
                     </Table>
+                    {/* end of the table */}
                 </Box>
             )}
         </Screen>

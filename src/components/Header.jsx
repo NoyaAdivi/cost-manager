@@ -62,6 +62,7 @@ export default function Header(props) {
                             aria-label={modeText}
                             onClick={props.onModeToggle}
                         >
+                            {/* sun or moon */}
                             {isDark ? <LightModeIcon /> : <DarkModeIcon />}
                         </IconButton>
                     </Tooltip>

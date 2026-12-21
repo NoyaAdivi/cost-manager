@@ -266,7 +266,8 @@ class CostsDB {
                 const sum = convert(cost.sum, cost.currency, currency, rates);
                 totals[cost.date.month - 1] += sum;
             });
-        return totals.map(roundSum);
+        // not rounded, so the total of the year is exact
+        return totals;
     }
 }
 

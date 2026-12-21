@@ -12,6 +12,7 @@ export default function SelectField(props) {
             onChange={(event) => props.onChange(event.target.value)}
             fullWidth
         >
+            {/* the list */}
             {props.options.map((option) => (
                 <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
             ))}

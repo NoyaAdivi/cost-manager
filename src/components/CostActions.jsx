@@ -42,6 +42,7 @@ export default function CostActions(props) {
                 <IconButton
                     size="small"
                     aria-label="Edit"
+                    // same form as in Add cost
                     onClick={() => setOpenDialog('edit')}
                 >
                     <EditIcon fontSize="small" />
@@ -87,6 +88,7 @@ export default function CostActions(props) {
                 {/* confirm */}
                 <DialogActions>
                     <Button onClick={close}>Cancel</Button>
+                    {/* red because there is no undo */}
                     <Button color="error" variant="contained" onClick={remove}>
                         Delete
                     </Button>
