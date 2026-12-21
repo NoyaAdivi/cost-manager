@@ -114,6 +114,17 @@
         }
     }
 
+    // check the currency and month of a report
+    function validateReport(currency, month) {
+        if (!CURRENCIES.includes(currency)) {
+            throw new Error(`Unsupported currency: ${currency}`);
+        }
+        // months are 1-12
+        if (!(month >= 1 && month <= 12)) {
+            throw new Error('The month must be between 1 and 12');
+        }
+    }
+
     // only the 4 properties from the spec
     function describeCost(cost) {
         return {
@@ -195,13 +206,7 @@
             const today = describeDate(new Date());
             const reportYear = Number(year ?? today.year);
             const reportMonth = Number(month ?? today.month);
-            // wrong currency or month
-            if (!CURRENCIES.includes(currency)) {
-                throw new Error(`Unsupported currency: ${currency}`);
-            }
-            if (!(reportMonth >= 1 && reportMonth <= 12)) {
-                throw new Error('The month must be between 1 and 12');
-            }
+            validateReport(currency, reportMonth);
             const monthCosts = this.getMonthCosts(reportYear, reportMonth);
             // convert each item and sum
             const total = monthCosts.reduce(

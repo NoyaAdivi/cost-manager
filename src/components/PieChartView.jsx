@@ -1,6 +1,7 @@
 // pie chart by category
 import { Box, Typography } from '@mui/material';
 import { PieChart } from '@mui/x-charts/PieChart';
+// our files
 import { CATEGORY_COLORS, CATEGORY_NAMES, formatSum } from '../constants.js';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
@@ -64,6 +65,7 @@ export default function PieChartView(props) {
                         {slices.map((slice) => (
                             <Box
                                 key={slice.id}
+                                // name on the left, sum on the right
                                 sx={{
                                     display: 'flex',
                                     alignItems: 'center',

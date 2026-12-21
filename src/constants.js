@@ -2,14 +2,8 @@
 
 // chart colors
 export const CATEGORY_COLORS = {
-    FOOD: '#4f7896',
-    CAR: '#b5864a',
-    HOUSING: '#5f8f7b',
-    HEALTH: '#a65f57',
-    EDUCATION: '#77709c',
-    SHOPPING: '#a3a04f',
-    LEISURE: '#4a9aa8',
-    OTHER: '#8a9099'
+    FOOD: '#4f7896', CAR: '#b5864a', HOUSING: '#5f8f7b', HEALTH: '#a65f57',
+    EDUCATION: '#77709c', SHOPPING: '#a3a04f', LEISURE: '#4a9aa8', OTHER: '#8a9099'
 };
 
 // FOOD, CAR, ...

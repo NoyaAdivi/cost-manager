@@ -10,6 +10,7 @@ import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
 import StatCards from './StatCards.jsx';
 
+// one row for each cost of the month
 export default function Report(props) {
     const { db, rates, period } = props;
 

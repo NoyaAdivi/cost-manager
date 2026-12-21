@@ -85,6 +85,7 @@ export default function App() {
         <Report {...shared} />,
         <PieChartView {...shared} />,
         <BarChartView {...shared} />,
+        // settings also shows if the rates were loaded
         <Settings {...shared} ratesStatus={ratesStatus} onSaved={refreshRates} />
     ];
 

@@ -1,6 +1,7 @@
 // settings screen
 import { useState } from 'react';
 import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material';
+// our files
 import {
     CURRENCIES, DEFAULT_RATES_URL, getRatesUrl, loadRates, setRatesUrl
 } from '../lib/db.js';
@@ -43,6 +44,7 @@ export default function Settings(props) {
         setUrl('');
         setRatesUrl('');
         setMessage({ severity: 'info', text: 'Back to the default rates' });
+        // reload rates in App
         props.onSaved();
     }
 

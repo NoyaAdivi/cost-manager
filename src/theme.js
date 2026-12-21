@@ -6,6 +6,7 @@ const PALETTES = {
     light: {
         primary: { main: '#2f4557' },
         secondary: { main: '#9a6f38' },
+        // page and cards
         background: { default: '#f3f4f5', paper: '#ffffff' },
         text: { primary: '#1f262c', secondary: '#5b656e' },
         divider: '#dde1e4'
@@ -28,6 +29,7 @@ export function createAppTheme(mode) {
         shape: { borderRadius: 8 },
         typography: {
             fontFamily: 'Inter, Arial, sans-serif',
+            // MUI buttons are uppercase by default
             button: { textTransform: 'none', fontWeight: 500 }
         },
         // no shadows

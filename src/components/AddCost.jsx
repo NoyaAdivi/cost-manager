@@ -1,6 +1,7 @@
 // add cost screen
 import { useState } from 'react';
 import { Alert, Box, Snackbar, Typography } from '@mui/material';
+// our files
 import { CATEGORY_NAMES, formatSum } from '../constants.js';
 import CostActions from './CostActions.jsx';
 import CostForm from './CostForm.jsx';
@@ -72,6 +73,7 @@ export default function AddCost(props) {
                 {latest.map((cost) => (
                     <Box
                         key={cost.id}
+                        // text on the left, sum and buttons on the right
                         sx={{
                             display: 'flex',
                             alignItems: 'center',

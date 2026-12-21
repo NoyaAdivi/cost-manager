@@ -1,14 +1,15 @@
 // small cards for totals
 import { Box, Typography } from '@mui/material';
 
+// props.columns is optional, 3 columns by default
 export default function StatCards(props) {
     return (
         <Box
             sx={{
+                // equal width columns
                 display: 'grid',
                 gap: 2,
                 mb: 3,
-                // equal width
                 gridTemplateColumns: { xs: '1fr', sm: props.columns || 'repeat(3, 1fr)' }
             }}
         >
