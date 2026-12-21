@@ -39,7 +39,7 @@ export default function BarChartView(props) {
             <StatCards
                 stats={[
                     { label: 'Total', text: formatSum(yearTotal, period.currency) },
-                    { label: 'Average per month', text: formatSum(average, period.currency) },
+                    { label: 'Average per active month', text: formatSum(average, period.currency) },
                     { label: 'Highest month', text: topMonth }
                 ]}
             />

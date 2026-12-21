@@ -7,7 +7,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
 // our files
 import CostForm from './CostForm.jsx';
-import { formatSum } from '../constants.js';
+import { CATEGORY_NAMES, formatSum } from '../constants.js';
 
 export default function CostActions(props) {
     const { db, cost } = props;
@@ -83,7 +83,9 @@ export default function CostActions(props) {
             <Dialog open={openDialog === 'delete'} onClose={close}>
                 <DialogTitle>Delete this cost item?</DialogTitle>
                 <DialogContent>
-                    {cost.description} {formatSum(cost.sum, cost.currency)}
+                    {/* no description, show category */}
+                    {cost.description || CATEGORY_NAMES[cost.category]}{' '}
+                    {formatSum(cost.sum, cost.currency)}
                 </DialogContent>
                 {/* confirm */}
                 <DialogActions>

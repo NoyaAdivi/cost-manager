@@ -46,6 +46,8 @@ All the saving and reading is done in `db.js`, and there are two versions of it:
 
 Built with React, MUI and Vite.
 
+We split the work into tasks on our [Trello board](https://trello.com/b/2hCMaTnB/cost-manager).
+
 ## Made by
 
 Noya Adivi ([@NoyaAdivi](https://github.com/NoyaAdivi)) and Amir Macktin ([@AmirMacktin](https://github.com/AmirMacktin))
