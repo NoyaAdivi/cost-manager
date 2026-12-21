@@ -161,8 +161,10 @@ class CostsDB {
         if (!Array.isArray(costs)) {
             return [];
         }
-        // old items had no id
-        return costs.map((cost, index) => ({ id: index + 1, ...cost }));
+        // skip broken items, old items had no id
+        return costs
+            .filter((cost) => cost && cost.date && cost.sum)
+            .map((cost, index) => ({ id: index + 1, ...cost }));
     }
 
     // items of one month

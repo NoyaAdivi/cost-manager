@@ -19,8 +19,9 @@ export default function CostForm(props) {
     function submit(event) {
         event.preventDefault();
         const sum = Number(form.sum);
-        if (!Number.isFinite(sum) || sum <= 0) {
-            setErrorText('The sum must be a positive number');
+        // less than 0.01 is shown as 0.00
+        if (!Number.isFinite(sum) || sum < 0.01) {
+            setErrorText('The sum must be at least 0.01');
             return;
         }
         // parent does the actual save

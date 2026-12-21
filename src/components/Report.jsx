@@ -73,7 +73,10 @@ export default function Report(props) {
                                     <TableCell>
                                         {CATEGORY_NAMES[cost.category] || cost.category}
                                     </TableCell>
-                                    <TableCell>{cost.description}</TableCell>
+                                    {/* long words go down a line */}
+                                    <TableCell sx={{ overflowWrap: 'anywhere' }}>
+                                        {cost.description}
+                                    </TableCell>
                                     {/* original currency */}
                                     <TableCell align="right">
                                         {formatSum(cost.sum, cost.currency)}
