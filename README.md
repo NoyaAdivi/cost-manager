@@ -1,4 +1,4 @@
-<img src="public/logo.svg" width="64" alt="logo">
+<a href="https://cost-manager-g5st.onrender.com"><img src="docs/banner.svg" width="100%" alt="Cost Manager: see where your money went"></a>
 
 # Cost Manager
 
