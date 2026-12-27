@@ -2,7 +2,7 @@
 import { Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { BarChart } from '@mui/x-charts/BarChart';
-import { MONTHS, formatSum } from '../constants.js';
+import { MONTHS, formatSum, shortSum } from '../constants.js';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
 import StatCards from './StatCards.jsx';
@@ -57,6 +57,8 @@ export default function BarChartView(props) {
                     // no need for a legend
                     slotProps={{ legend: { hidden: true } }}
                     xAxis={[{ scaleType: 'band', data: SHORT_MONTHS }]}
+                    // short numbers, so big sums fit
+                    yAxis={[{ valueFormatter: shortSum }]}
                     series={[{
                         data: totals,
                         label: `Total (${period.currency})`,

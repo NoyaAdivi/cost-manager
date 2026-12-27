@@ -23,5 +23,9 @@ export function getPreferences() {
 }
 
 export function savePreferences(preferences) {
-    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+    try {
+        localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
+    } catch {
+        // localStorage is full, not critical
+    }
 }

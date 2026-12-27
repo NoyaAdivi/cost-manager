@@ -40,3 +40,8 @@ export function formatSum(sum, currency) {
     });
     return `${text} ${currency}`;
 }
+
+// 1500000 -> 1.5M
+export function shortSum(sum) {
+    return sum.toLocaleString('en-US', { notation: 'compact', maximumFractionDigits: 3 });
+}
