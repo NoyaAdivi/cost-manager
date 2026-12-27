@@ -13,6 +13,9 @@ import StatCards from './StatCards.jsx';
 // these columns are hidden on a phone, so the buttons fit
 const DESKTOP_ONLY = { display: { xs: 'none', sm: 'table-cell' } };
 
+// on a phone they are under the description
+const PHONE_ONLY = { display: { xs: 'block', sm: 'none' } };
+
 // one row for each cost of the month
 export default function Report(props) {
     const { db, rates, period } = props;
@@ -80,6 +83,17 @@ export default function Report(props) {
                                     {/* long words go down a line */}
                                     <TableCell sx={{ overflowWrap: 'anywhere' }}>
                                         {cost.description || '-'}
+                                        {/* category and original sum */}
+                                        <Typography
+                                            variant="caption"
+                                            color="text.secondary"
+                                            sx={PHONE_ONLY}
+                                        >
+                                            {/* Food, 200.00 USD */}
+                                            {CATEGORY_NAMES[cost.category] || cost.category}
+                                            {', '}
+                                            {formatSum(cost.sum, cost.currency)}
+                                        </Typography>
                                     </TableCell>
                                     {/* original currency */}
                                     <TableCell align="right" sx={DESKTOP_ONLY}>

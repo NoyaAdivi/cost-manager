@@ -30,6 +30,10 @@ export default function Settings(props) {
     async function save() {
         try {
             const loadedRates = await loadRates(url.trim() || DEFAULT_RATES_URL);
+            // another button was clicked meanwhile
+            if (!loadedRates) {
+                return;
+            }
             setRatesUrl(url);
             // show the new rates in all the screens
             props.onRatesChange(loadedRates);
@@ -43,9 +47,13 @@ export default function Settings(props) {
     async function reset() {
         try {
             const loadedRates = await loadRates(DEFAULT_RATES_URL);
+            // same as in save
+            if (!loadedRates) {
+                return;
+            }
+            // clear the field
             setUrl('');
             setRatesUrl('');
-            // same as in save
             props.onRatesChange(loadedRates);
             setMessage({ severity: 'info', text: 'Back to the default rates' });
         } catch {

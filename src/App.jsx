@@ -62,8 +62,13 @@ export default function App() {
     async function refreshRates() {
         setRatesStatus('loading');
         try {
-            setRates(await loadRates());
-            setRatesStatus('live');
+            const loadedRates = await loadRates();
+            // null = the settings screen sent a newer request
+            if (loadedRates) {
+                updateRates(loadedRates);
+            } else {
+                setRatesStatus((status) => (status === 'loading' ? 'offline' : status));
+            }
         } catch {
             // keep using the last saved rates
             setRatesStatus('offline');

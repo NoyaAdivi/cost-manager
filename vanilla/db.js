@@ -11,12 +11,16 @@
     // default rates until we get them from the server
     const DEFAULT_RATES = { USD: 1, GBP: 0.6, EURO: 0.7, ILS: 3.4 };
 
-    // our rates file on the server
-    const DEFAULT_RATES_URL = './rates.json';
+    // our rates.json, full url so it works from any page
+    const DEFAULT_RATES_URL =
+        'https://raw.githubusercontent.com/NoyaAdivi/cost-manager/main/public/rates.json';
 
     // localStorage keys
     const RATES_KEY = 'costManager.rates';
     const RATES_URL_KEY = 'costManager.ratesUrl';
+
+    // number of the last rates request
+    let lastRequest = 0;
 
     // read JSON from localStorage
     function readJson(key, fallback) {
@@ -74,17 +78,36 @@
         writeJson(RATES_URL_KEY, (url || '').trim());
     }
 
-    // get the rates with fetch and save them
-    async function loadRates(url) {
-        const response = await fetch(url || getRatesUrl(), { cache: 'no-store' });
+    // get the rates from a url
+    async function fetchRates(url) {
+        const response = await fetch(url, { cache: 'no-store' });
         // fetch doesn't throw on 404
         if (!response.ok) {
             throw new Error(`Could not load rates (HTTP ${response.status})`);
         }
-        const rates = await response.json();
-        // setRates throws if the format is wrong
-        setRates(rates);
-        return rates;
+        return response.json();
+    }
+
+    // load and save the rates, null if a newer request was sent
+    async function loadRates(url) {
+        lastRequest += 1;
+        const request = lastRequest;
+        try {
+            const rates = await fetchRates(url || getRatesUrl());
+            // a slow old answer can't replace a newer one
+            if (request !== lastRequest) {
+                return null;
+            }
+            // setRates throws if the format is wrong
+            setRates(rates);
+            return rates;
+        } catch (error) {
+            // nobody waits for an old request
+            if (request !== lastRequest) {
+                return null;
+            }
+            throw error;
+        }
     }
 
     // convert through USD
@@ -284,6 +307,15 @@
         return new CostsDB(databaseName, databaseVersion);
     }
 
+    // get the rates when the file loads
+    async function refreshRates() {
+        try {
+            await loadRates();
+        } catch {
+            // no internet, use the last saved rates
+        }
+    }
+
     // add db to window
     window.db = {
         openCostsDB: openCostsDB,
@@ -295,4 +327,6 @@
         setRatesUrl: setRatesUrl,
         convert: convert
     };
+
+    refreshRates();
 }());
