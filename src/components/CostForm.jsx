@@ -72,6 +72,7 @@ export default function CostForm(props) {
                 options={CATEGORIES.map(
                     (name) => ({ value: name, label: CATEGORY_NAMES[name] })
                 )}
+                // update the form
                 onChange={(selected) => change('category', selected)}
             />
 

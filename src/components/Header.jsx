@@ -67,6 +67,7 @@ export default function Header(props) {
                         </IconButton>
                     </Tooltip>
                 </Box>
+                {/* end of the bar */}
             </Box>
         </AppBar>
     );

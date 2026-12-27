@@ -2,7 +2,8 @@
 import { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 // our files
-import { CATEGORY_NAMES, filterByMonth, formatSum } from '../constants.js';
+import { filterByMonth } from '../lib/db.js';
+import { CATEGORY_NAMES, formatSum } from '../constants.js';
 import CostActions from './CostActions.jsx';
 import CostForm from './CostForm.jsx';
 import Screen from './Screen.jsx';
@@ -97,6 +98,7 @@ export default function AddCost(props) {
                         />
                     </Box>
                 ))}
+                {/* end of the list */}
             </Screen>
         </Box>
     );

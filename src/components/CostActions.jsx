@@ -96,6 +96,7 @@ export default function CostActions(props) {
                     </Button>
                 </DialogActions>
             </Dialog>
+            {/* end of the dialogs */}
         </Box>
     );
 }

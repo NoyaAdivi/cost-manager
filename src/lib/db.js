@@ -119,6 +119,7 @@ function isValidCost(cost) {
         validateCost(cost);
         return Boolean(cost.date);
     } catch {
+        // validateCost threw an error
         return false;
     }
 }
@@ -157,6 +158,13 @@ function describeDate(date) {
     };
 }
 
+// items of one month
+export function filterByMonth(costs, year, month) {
+    return costs.filter(
+        (cost) => cost.date.year === year && cost.date.month === month
+    );
+}
+
 /*
  * One costs database.
  * It is a class so the methods are on the prototype.
@@ -183,9 +191,7 @@ class CostsDB {
 
     // items of one month
     getMonthCosts(year, month) {
-        return this.getAllCosts().filter(
-            (cost) => cost.date.year === year && cost.date.month === month
-        );
+        return filterByMonth(this.getAllCosts(), year, month);
     }
 
     // add item with today's date

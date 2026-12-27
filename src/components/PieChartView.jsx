@@ -26,10 +26,10 @@ export default function PieChartView(props) {
         }))
         .sort((first, second) => second.value - first.value);
 
-    // message if there are no costs
     return (
         <Screen title="Costs by category">
             <PeriodPicker period={period} onChange={props.onPeriodChange} />
+            {/* message if there are no costs */}
             {slices.length === 0 ? (
                 <Typography color="text.secondary" sx={{ py: 4, textAlign: 'center' }}>
                     No costs in this period

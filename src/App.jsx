@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
     Alert, Box, Container, CssBaseline, Snackbar, ThemeProvider
 } from '@mui/material';
+// our files
 import { openCostsDB, getRates, loadRates } from './lib/db.js';
 import { getPreferences, savePreferences } from './lib/preferences.js';
 import { createAppTheme } from './theme.js';
@@ -142,6 +143,7 @@ export default function App() {
                 autoHideDuration={2500}
                 onClose={closeNotice}
             >
+                {/* what was done */}
                 <Alert severity="success" variant="filled">{notice.text}</Alert>
             </Snackbar>
         </ThemeProvider>

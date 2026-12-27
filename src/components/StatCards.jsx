@@ -26,6 +26,7 @@ export default function StatCards(props) {
                     </Typography>
                 </Box>
             ))}
+            {/* end of the cards */}
         </Box>
     );
 }

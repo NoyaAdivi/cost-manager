@@ -45,6 +45,7 @@ export default function PeriodPicker(props) {
             <SelectField
                 label="Currency"
                 value={period.currency}
+                // USD, ILS, GBP or EURO
                 options={plainOptions(CURRENCIES)}
                 onChange={change('currency')}
             />

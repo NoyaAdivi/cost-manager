@@ -3,8 +3,8 @@ import {
     Box, Table, TableBody, TableCell, TableHead, TableRow, Typography
 } from '@mui/material';
 // our files
-import { convert } from '../lib/db.js';
-import { CATEGORY_NAMES, filterByMonth, formatSum } from '../constants.js';
+import { convert, filterByMonth } from '../lib/db.js';
+import { CATEGORY_NAMES, formatSum } from '../constants.js';
 import CostActions from './CostActions.jsx';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';

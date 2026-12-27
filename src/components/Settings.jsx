@@ -49,6 +49,7 @@ export default function Settings(props) {
             props.onRatesChange(loadedRates);
             setMessage({ severity: 'info', text: 'Back to the default rates' });
         } catch {
+            // nothing was changed
             setMessage({ severity: 'error', text: 'Could not load the default rates' });
         }
     }
@@ -87,6 +88,7 @@ export default function Settings(props) {
                 {/* buttons */}
                 <Stack direction="row" spacing={2}>
                     <Button variant="contained" onClick={save}>Save</Button>
+                    {/* back to our rates.json */}
                     <Button variant="outlined" onClick={reset}>Use default</Button>
                 </Stack>
             </Stack>
