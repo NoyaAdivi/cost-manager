@@ -143,7 +143,7 @@ export default function App() {
                 autoHideDuration={2500}
                 onClose={closeNotice}
             >
-                {/* what was done */}
+                {/* e.g. The cost item was added */}
                 <Alert severity="success" variant="filled">{notice.text}</Alert>
             </Snackbar>
         </ThemeProvider>

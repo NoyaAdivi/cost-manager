@@ -68,7 +68,7 @@ export default function AddCost(props) {
                         No costs in this period
                     </Typography>
                 )}
-                {/* list of last items */}
+                {/* the last items */}
                 {latest.map((cost) => (
                     <Box
                         key={cost.id}

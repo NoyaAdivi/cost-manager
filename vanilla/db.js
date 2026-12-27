@@ -39,7 +39,7 @@
         return Math.round(sum * 100) / 100;
     }
 
-    // check that we got a valid rates object
+    // make sure the rates are valid
     function isValidRates(rates) {
         if (!rates || typeof rates !== 'object') {
             return false;
@@ -121,7 +121,7 @@
             validateCost(cost);
             return Boolean(cost.date);
         } catch {
-            // validateCost threw an error
+            // not a valid item
             return false;
         }
     }
@@ -168,8 +168,8 @@
     }
 
     /*
-     * One costs database.
-     * It is a class so the methods are on the prototype.
+     * one database of costs
+     * a class, so the methods are on the prototype
      */
     class CostsDB {
         constructor(databaseName, databaseVersion) {
@@ -229,7 +229,7 @@
         }
 
         // monthly report, default is the current month
-        getReport(currency = 'USD', year = undefined, month = undefined, rates = getRates()) {
+        getReport(currency = 'USD', year, month, rates = getRates()) {
             const today = describeDate(new Date());
             const reportYear = Number(year ?? today.year);
             const reportMonth = Number(month ?? today.month);
@@ -254,7 +254,7 @@
 
         // for the pie chart
         getCategoryTotals(currency, year, month, rates) {
-            // empty object without built-in keys
+            // no built-in keys, so any category name works
             const totals = Object.create(null);
             this.getMonthCosts(year, month).forEach((cost) => {
                 const sum = convert(cost.sum, cost.currency, currency, rates);

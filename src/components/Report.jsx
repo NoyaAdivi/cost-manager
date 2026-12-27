@@ -20,7 +20,7 @@ export default function Report(props) {
     // we need only the total from here
     const report = db.getReport(period.currency, period.year, period.month, rates);
 
-    // the items come from the state, with ids for edit / delete
+    // items with ids, for edit / delete
     const costs = filterByMonth(props.costs, report.year, report.month);
 
     // sum of one item in the report currency
@@ -73,7 +73,7 @@ export default function Report(props) {
                             {costs.map((cost) => (
                                 <TableRow key={cost.id} hover>
                                     <TableCell>{cost.date.day}</TableCell>
-                                    {/* show the raw value if it's not in our list */}
+                                    {/* maybe a category we don't have */}
                                     <TableCell sx={DESKTOP_ONLY}>
                                         {CATEGORY_NAMES[cost.category] || cost.category}
                                     </TableCell>

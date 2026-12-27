@@ -49,7 +49,7 @@ export default function Settings(props) {
             props.onRatesChange(loadedRates);
             setMessage({ severity: 'info', text: 'Back to the default rates' });
         } catch {
-            // nothing was changed
+            // keep the old url
             setMessage({ severity: 'error', text: 'Could not load the default rates' });
         }
     }
@@ -67,7 +67,7 @@ export default function Settings(props) {
                 stats={CURRENCIES.map((name) => ({ label: name, text: rates[name] }))}
             />
 
-            {/* format */}
+            {/* how the JSON should look */}
             <Typography variant="body2" color="text.secondary">
                 Leave empty to use the default rates. Expected structure:
             </Typography>
