@@ -72,7 +72,7 @@ export default function CostForm(props) {
                 options={CATEGORIES.map(
                     (name) => ({ value: name, label: CATEGORY_NAMES[name] })
                 )}
-                // update the form
+                // FOOD, not Food
                 onChange={(selected) => change('category', selected)}
             />
 
@@ -85,7 +85,7 @@ export default function CostForm(props) {
                 minRows={2}
             />
 
-            {/* error message */}
+            {/* only after a wrong sum */}
             {errorText && <Alert severity="error">{errorText}</Alert>}
             <Button type="submit" variant="contained" size="large">{props.submitText}</Button>
         </Stack>

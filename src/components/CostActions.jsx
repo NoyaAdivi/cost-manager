@@ -3,9 +3,9 @@ import { useState } from 'react';
 import {
     Box, Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton, Tooltip
 } from '@mui/material';
+// pencil and trash can
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-// our files
 import CostForm from './CostForm.jsx';
 import { CATEGORY_NAMES, formatSum } from '../constants.js';
 
@@ -20,7 +20,7 @@ export default function CostActions(props) {
         setOpenDialog('');
     }
 
-    // save edit
+    // save the changes
     function save(editedCost) {
         db.updateCost(cost.id, editedCost);
         close();
@@ -34,21 +34,20 @@ export default function CostActions(props) {
         props.onDataChange('The cost item was deleted');
     }
 
-    // icons and dialogs
     return (
         <Box sx={{ whiteSpace: 'nowrap' }}>
-            {/* edit */}
+            {/* pencil button */}
             <Tooltip title="Edit">
                 <IconButton
                     size="small"
                     aria-label="Edit"
-                    // same form as in Add cost
+                    // opens the form
                     onClick={() => setOpenDialog('edit')}
                 >
                     <EditIcon fontSize="small" />
                 </IconButton>
             </Tooltip>
-            {/* delete */}
+            {/* trash button */}
             <Tooltip title="Delete">
                 <IconButton
                     size="small"
@@ -60,7 +59,7 @@ export default function CostActions(props) {
                 </IconButton>
             </Tooltip>
 
-            {/* edit dialog */}
+            {/* same form as in Add cost */}
             <Dialog open={openDialog === 'edit'} onClose={close} fullWidth maxWidth="sm">
                 <DialogTitle>Edit cost item</DialogTitle>
                 <DialogContent>
@@ -73,7 +72,7 @@ export default function CostActions(props) {
                         />
                     </Box>
                 </DialogContent>
-                {/* cancel */}
+                {/* closes without saving */}
                 <DialogActions>
                     <Button onClick={close}>Cancel</Button>
                 </DialogActions>
@@ -87,16 +86,12 @@ export default function CostActions(props) {
                     {cost.description || CATEGORY_NAMES[cost.category]}{' '}
                     {formatSum(cost.sum, cost.currency)}
                 </DialogContent>
-                {/* confirm */}
                 <DialogActions>
                     <Button onClick={close}>Cancel</Button>
                     {/* red because there is no undo */}
-                    <Button color="error" variant="contained" onClick={remove}>
-                        Delete
-                    </Button>
+                    <Button color="error" variant="contained" onClick={remove}>Delete</Button>
                 </DialogActions>
             </Dialog>
-            {/* end of the dialogs */}
         </Box>
     );
 }

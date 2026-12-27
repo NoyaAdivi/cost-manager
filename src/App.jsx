@@ -3,12 +3,11 @@ import { useEffect, useMemo, useState } from 'react';
 import {
     Alert, Box, Container, CssBaseline, Snackbar, ThemeProvider
 } from '@mui/material';
-// our files
 import { openCostsDB, getRates, loadRates } from './lib/db.js';
 import { getPreferences, savePreferences } from './lib/preferences.js';
 import { createAppTheme } from './theme.js';
+// menu and screens
 import Header from './components/Header.jsx';
-// screens
 import AddCost from './components/AddCost.jsx';
 import Report from './components/Report.jsx';
 import PieChartView from './components/PieChartView.jsx';

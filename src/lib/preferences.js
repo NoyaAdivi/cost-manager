@@ -22,7 +22,6 @@ export function getPreferences() {
     }
 }
 
-// save
 export function savePreferences(preferences) {
     localStorage.setItem(PREFERENCES_KEY, JSON.stringify(preferences));
 }

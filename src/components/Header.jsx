@@ -8,10 +8,28 @@ import LightModeIcon from '@mui/icons-material/LightMode';
 // tab names
 const TABS = ['Add cost', 'Monthly report', 'By category', 'By month', 'Settings'];
 
-export default function Header(props) {
-    const isDark = props.mode === 'dark';
-    const modeText = isDark ? 'Light mode' : 'Dark mode';
+// switch between light and dark
+function ModeButton(props) {
+    const modeText = props.isDark ? 'Light mode' : 'Dark mode';
 
+    return (
+        <Box sx={{ gridArea: 'actions', justifySelf: 'end', py: 1 }}>
+            <Tooltip title={modeText}>
+                <IconButton
+                    color="inherit"
+                    // for screen readers
+                    aria-label={modeText}
+                    onClick={props.onToggle}
+                >
+                    {/* sun or moon */}
+                    {props.isDark ? <LightModeIcon /> : <DarkModeIcon />}
+                </IconButton>
+            </Tooltip>
+        </Box>
+    );
+}
+
+export default function Header(props) {
     // 3 columns so the menu stays centered
     return (
         <AppBar
@@ -34,7 +52,7 @@ export default function Header(props) {
                     }
                 }}
             >
-                {/* logo */}
+                {/* no alt, the name is next to it */}
                 <Box sx={{ gridArea: 'brand', display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     <img src="./logo.svg" alt="" width="34" height="34" />
                     <Typography component="h1" variant="h6" sx={{ fontWeight: 700 }}>
@@ -42,7 +60,7 @@ export default function Header(props) {
                     </Typography>
                 </Box>
 
-                {/* tabs */}
+                {/* tab 0 is the first screen */}
                 <Tabs
                     value={props.tab}
                     onChange={(event, selectedTab) => props.onTabChange(selectedTab)}
@@ -53,21 +71,8 @@ export default function Header(props) {
                     {TABS.map((label) => <Tab key={label} label={label} />)}
                 </Tabs>
 
-                {/* dark mode button */}
-                <Box sx={{ gridArea: 'actions', justifySelf: 'end', py: 1 }}>
-                    <Tooltip title={modeText}>
-                        <IconButton
-                            color="inherit"
-                            // for screen readers
-                            aria-label={modeText}
-                            onClick={props.onModeToggle}
-                        >
-                            {/* sun or moon */}
-                            {isDark ? <LightModeIcon /> : <DarkModeIcon />}
-                        </IconButton>
-                    </Tooltip>
-                </Box>
-                {/* end of the bar */}
+                {/* on the right */}
+                <ModeButton isDark={props.mode === 'dark'} onToggle={props.onModeToggle} />
             </Box>
         </AppBar>
     );

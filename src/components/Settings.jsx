@@ -1,7 +1,6 @@
 // settings screen
 import { useState } from 'react';
 import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material';
-// our files
 import {
     CURRENCIES, DEFAULT_RATES_URL, getRatesUrl, loadRates, setRatesUrl
 } from '../lib/db.js';
@@ -64,7 +63,7 @@ export default function Settings(props) {
 
     return (
         <Screen title="Settings">
-            {/* current rates */}
+            {/* the rates we use now */}
             <Typography sx={{ fontWeight: 500 }}>Current rates (equal to 1 USD)</Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                 {STATUS_TEXTS[props.ratesStatus]}
@@ -83,7 +82,7 @@ export default function Settings(props) {
                 {RATES_EXAMPLE}
             </Box>
 
-            {/* url field */}
+            {/* empty = default url */}
             <Stack spacing={2}>
                 <TextField
                     label="Exchange rates URL"
@@ -91,9 +90,8 @@ export default function Settings(props) {
                     value={url}
                     onChange={(event) => setUrl(event.target.value)}
                 />
-                {/* success / error */}
+                {/* after a click on one of the buttons */}
                 {message && <Alert severity={message.severity}>{message.text}</Alert>}
-                {/* buttons */}
                 <Stack direction="row" spacing={2}>
                     <Button variant="contained" onClick={save}>Save</Button>
                     {/* back to our rates.json */}

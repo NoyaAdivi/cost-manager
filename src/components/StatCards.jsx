@@ -1,6 +1,19 @@
 // small cards for totals
 import { Box, Typography } from '@mui/material';
 
+// one card
+function StatCard(props) {
+    return (
+        <Box sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default' }}>
+            <Typography variant="body2" color="text.secondary">{props.label}</Typography>
+            {/* big sums go down a line */}
+            <Typography variant="h6" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
+                {props.text}
+            </Typography>
+        </Box>
+    );
+}
+
 // props.columns is optional, 3 columns by default
 export default function StatCards(props) {
     return (
@@ -15,18 +28,8 @@ export default function StatCards(props) {
         >
             {/* stat = { label, text } */}
             {props.stats.map((stat) => (
-                <Box
-                    key={stat.label}
-                    sx={{ p: 2, borderRadius: 1, bgcolor: 'background.default' }}
-                >
-                    <Typography variant="body2" color="text.secondary">{stat.label}</Typography>
-                    {/* big sums go down a line */}
-                    <Typography variant="h6" sx={{ fontWeight: 700, overflowWrap: 'anywhere' }}>
-                        {stat.text}
-                    </Typography>
-                </Box>
+                <StatCard key={stat.label} label={stat.label} text={stat.text} />
             ))}
-            {/* end of the cards */}
         </Box>
     );
 }

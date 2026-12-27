@@ -8,7 +8,7 @@ export default function Screen(props) {
             <Typography component="h2" variant="h5" sx={{ fontWeight: 700, mb: 3 }}>
                 {props.title}
             </Typography>
-            {/* content */}
+            {/* each screen sends its own content */}
             {props.children}
         </Paper>
     );

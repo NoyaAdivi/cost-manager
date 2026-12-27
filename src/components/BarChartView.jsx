@@ -2,7 +2,6 @@
 import { Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { BarChart } from '@mui/x-charts/BarChart';
-// our files
 import { MONTHS, formatSum } from '../constants.js';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
@@ -50,7 +49,7 @@ export default function BarChartView(props) {
                     No costs in this period
                 </Typography>
             ) : (
-                // the chart
+                // one bar per month
                 <BarChart
                     height={340}
                     borderRadius={4}
@@ -63,7 +62,7 @@ export default function BarChartView(props) {
                         label: `Total (${period.currency})`,
                         // lighter bars in dark mode
                         color: theme.palette.mode === 'dark' ? '#7f9fb5' : '#4f7896',
-                        // tooltip
+                        // shown when the mouse is on a bar
                         valueFormatter: (sum) => formatSum(sum, period.currency)
                     }]}
                 />
