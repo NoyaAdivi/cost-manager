@@ -15,6 +15,11 @@ export const CATEGORY_NAMES = {
     EDUCATION: 'Education', SHOPPING: 'Shopping', LEISURE: 'Leisure', OTHER: 'Other'
 };
 
+// the name, or the category itself if it's not in our list
+export function categoryName(category) {
+    return CATEGORY_NAMES[category] || category;
+}
+
 // month names
 export const MONTHS = [
     'January', 'February', 'March', 'April', 'May', 'June',

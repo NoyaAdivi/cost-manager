@@ -60,7 +60,7 @@ export default function Header(props) {
                     </Typography>
                 </Box>
 
-                {/* tab 0 is the first screen */}
+                {/* menu */}
                 <Tabs
                     value={props.tab}
                     onChange={(event, selectedTab) => props.onTabChange(selectedTab)}

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { filterByMonth } from '../lib/db.js';
-import { CATEGORY_NAMES, formatSum } from '../constants.js';
+import { categoryName, formatSum } from '../constants.js';
 // also used in other screens
 import CostActions from './CostActions.jsx';
 import CostForm from './CostForm.jsx';
@@ -31,7 +31,7 @@ function CostItem(props) {
         >
             {/* no description, show category */}
             <Typography noWrap sx={{ flexGrow: 1, minWidth: 0 }}>
-                {cost.description || CATEGORY_NAMES[cost.category]}
+                {cost.description || categoryName(cost.category)}
             </Typography>
             <Typography color="text.secondary" noWrap sx={{ flexShrink: 0 }}>
                 {formatSum(cost.sum, cost.currency)}

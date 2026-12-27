@@ -3,7 +3,7 @@ import {
     Box, Table, TableBody, TableCell, TableHead, TableRow, Typography
 } from '@mui/material';
 import { convert, filterByMonth } from '../lib/db.js';
-import { CATEGORY_NAMES, formatSum } from '../constants.js';
+import { categoryName, formatSum } from '../constants.js';
 // shared with the other screens
 import CostActions from './CostActions.jsx';
 import PeriodPicker from './PeriodPicker.jsx';
@@ -24,9 +24,9 @@ function CostRow(props) {
     return (
         <TableRow hover>
             <TableCell>{cost.date.day}</TableCell>
-            {/* maybe a category we don't have */}
+            {/* not on a phone */}
             <TableCell sx={DESKTOP_ONLY}>
-                {CATEGORY_NAMES[cost.category] || cost.category}
+                {categoryName(cost.category)}
             </TableCell>
             {/* long words go down a line */}
             <TableCell sx={{ overflowWrap: 'anywhere' }}>
@@ -37,7 +37,7 @@ function CostRow(props) {
                     sx={PHONE_ONLY}
                 >
                     {/* Food, 200.00 USD */}
-                    {CATEGORY_NAMES[cost.category] || cost.category}
+                    {categoryName(cost.category)}
                     {', '}
                     {formatSum(cost.sum, cost.currency)}
                 </Typography>
@@ -72,14 +72,14 @@ export default function Report(props) {
     // items with ids, for edit / delete
     const costs = filterByMonth(props.costs, report.year, report.month);
 
-    // one row for each cost of the month
+    // the rows of the table
     const rows = costs.map((cost) => (
         <CostRow
             key={cost.id}
             db={db}
             cost={cost}
             rates={rates}
-            // the user can pick another one
+            // selected in the picker
             currency={period.currency}
             onDataChange={props.onDataChange}
         />
@@ -123,7 +123,7 @@ export default function Report(props) {
                                 <TableCell align="right">Actions</TableCell>
                             </TableRow>
                         </TableHead>
-                        {/* day, category, sums */}
+                        {/* one row per cost */}
                         <TableBody>{rows}</TableBody>
                     </Table>
                 </Box>

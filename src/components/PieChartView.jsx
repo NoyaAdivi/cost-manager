@@ -1,7 +1,7 @@
 // pie chart by category
 import { Box, Typography } from '@mui/material';
 import { PieChart } from '@mui/x-charts/PieChart';
-import { CATEGORY_COLORS, CATEGORY_NAMES, formatSum } from '../constants.js';
+import { CATEGORY_COLORS, categoryName, formatSum } from '../constants.js';
 import PeriodPicker from './PeriodPicker.jsx';
 import Screen from './Screen.jsx';
 
@@ -56,7 +56,7 @@ export default function PieChartView(props) {
     const slices = Object.keys(totals)
         .map((category) => ({
             id: category,
-            label: CATEGORY_NAMES[category] || category,
+            label: categoryName(category),
             value: totals[category],
             // each category keeps its color
             color: CATEGORY_COLORS[category] || CATEGORY_COLORS.OTHER
