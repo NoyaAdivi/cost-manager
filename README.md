@@ -1,6 +1,4 @@
-<a href="https://cost-manager-g5st.onrender.com"><img src="docs/banner.svg" width="100%" alt="Cost Manager: see where your money went"></a>
-
-# Cost Manager
+<a href="https://cost-manager-g5st.onrender.com"><img src="docs/banner.svg" width="100%" alt="Cost Manager"></a>
 
 A small website for keeping track of expenses. We built it as our final project in the Front-End Development course at HIT.
 
