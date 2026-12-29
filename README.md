@@ -48,6 +48,12 @@ Built with React, MUI and Vite.
 
 We split the work into tasks on our [Trello board](https://trello.com/b/2hCMaTnB/cost-manager).
 
+## Ideas for later
+
+- Export a monthly report to CSV
+- Set a monthly budget and get a warning when you go over it
+- Add costs that repeat every month
+
 ## Made by
 
 Noya Adivi ([@NoyaAdivi](https://github.com/NoyaAdivi)) and Amir Macktin ([@AmirMacktin](https://github.com/AmirMacktin))
