@@ -2,7 +2,7 @@
 
 A small website for keeping track of expenses. We built it as our final project in the Front-End Development course at HIT.
 
-You can try it here: https://cost-manager-g5st.onrender.com
+<a href="https://cost-manager-g5st.onrender.com"><img src="docs/open-site.svg" alt="Open the site" height="44"></a>
 
 ![Monthly report](docs/report.png)
 
